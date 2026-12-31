@@ -328,7 +328,7 @@ export default App*/
 }, [])*/
 
 // lancer une requete API avec useEffect
-import { useState, useEffect } from 'react'
+/*import { useState, useEffect } from 'react'
 
 function App() {
   const [formations, setFormations] = useState([])
@@ -352,4 +352,47 @@ function App() {
   )
 }
 
-export default App 
+export default App */
+// gestions des erreurs et traitement avec useEffect
+import { useState,useEffect } from "react";
+
+function App(){
+  useEffect(() => {
+  fetch('https://jsonplaceholder.typicode.com/users')
+    .then((reponse) => {
+      if (!reponse.ok) {
+        throw new Error('Erreur lors de la récupération')
+      }
+
+      return reponse.json()
+    })
+    .then((donnees) => {
+      setFormations(donnees)
+    })
+    .catch((erreur) => {
+      setErreur(erreur.message)
+    })
+    .finally(() => {
+      setChargement(false)
+    })
+}, [])
+
+if (chargement) {
+  return <p>Chargement en cours...</p>
+}
+
+if (erreur) {
+  return <p>{erreur}</p>
+}
+
+return (
+  <div>
+    <h1>Nos formations</h1>
+
+    {formations.map((formation) => (
+      <p key={formation.id}>{formation.name}</p>
+    ))}
+  </div>
+)
+
+}
